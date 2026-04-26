@@ -18,5 +18,3 @@ BudgetBite is an affordable food ordering website designed to help users find bu
 - style.css
 - script.js
 
-## Author
-Shilpa BM
