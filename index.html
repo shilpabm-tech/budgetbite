@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="BudgetBite - Affordable food delivery for students and families. Meals under ₹99, student combos, and free delivery nearby.">
+    <meta name="keywords" content="food delivery, budget meals, student food, affordable restaurants">
+    <meta name="theme-color" content="#ff6b35">
+    <title>BudgetBite — Affordable Food Delivery</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="[fonts.googleapis.com](https://fonts.googleapis.com)">
+    <link href="[fonts.googleapis.com](https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap)" rel="stylesheet">
+</head>
+<body>
+    <!-- Loader -->
+    <div id="loader" class="loader">
+        <div class="loader-content">
+            <div class="loader-logo">🍔</div>
+            <div class="loader-text">BudgetBite</div>
+            <div class="loader-bar"><div class="loader-progress"></div></div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="nav">
+                <a href="#" class="logo">
+                    <span class="logo-icon">🍔</span>
+                    <span class="logo-text">Budget<span class="logo-accent">Bite</span></span>
+                </a>
+                
+                <div class="nav-search">
+                    <input type="text" id="searchInput" placeholder="Search restaurants, dishes..." autocomplete="off">
+                    <button class="search-btn" aria-label="Search">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+                        </svg>
+                    </button>
+                    <div class="search-results" id="searchResults"></div>
+                </div>
+
+                <div class="nav-actions">
+                    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                        <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+                        </svg>
+                        <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                        </svg>
+                    </button>
+                    <button class="nav-btn wishlist-btn" id="wishlistBtn" aria-label="Wishlist">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                        </svg>
+                        <span class="badge wishlist-badge" id="wishlistBadge">0</span>
+                    </button>
+                    <button class="nav-btn cart-btn" id="cartBtn" aria-label="Cart">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+                        </svg>
+                        <span class="badge cart-badge" id="cartBadge">0</span>
+                    </button>
+                    <button class="nav-btn login-btn" id="loginBtn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+                        </svg>
+                        <span>Login</span>
+                    </button>
+                    <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+                        <span></span><span></span><span></span>
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header">
+            <span class="logo"><span class="logo-icon">🍔</span> BudgetBite</span>
+            <button class="mobile-menu-close" id="mobileMenuClose">&times;</button>
+        </div>
+        <div class="mobile-search">
+            <input type="text" id="mobileSearchInput" placeholder="Search...">
+        </div>
+        <nav class="mobile-nav">
+            <a href="#restaurants">Restaurants</a>
+            <a href="#offers">Offers</a>
+            <a href="#budget-meals">Budget Meals</a>
+            <a href="#" id="mobileWishlistBtn">Wishlist <span class="mobile-badge" id="mobileWishlistBadge">0</span></a>
+            <a href="#" id="mobileCartBtn">Cart <span class="mobile-badge" id="mobileCartBadge">0</span></a>
+            <a href="#" id="mobileLoginBtn">Login / Sign Up</a>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Hero Section -->
+        <section class="hero" id="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-badge">🎉 Free delivery on first order!</div>
+                    <h1 class="hero-title">Delicious Food,<br><span class="highlight">Budget Prices</span></h1>
+                    <p class="hero-subtitle">Affordable meals for students, families & daily users. Fresh, fast, and wallet-friendly!</p>
+                    <div class="hero-cta">
+                        <a href="#restaurants" class="btn btn-primary btn-lg">Order Now</a>
+                        <a href="#budget-meals" class="btn btn-outline btn-lg">View Offers</a>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat"><span class="stat-value">500+</span><span class="stat-label">Restaurants</span></div>
+                        <div class="stat"><span class="stat-value">₹49</span><span class="stat-label">Min Order</span></div>
+                        <div class="stat"><span class="stat-value">30min</span><span class="stat-label">Avg Delivery</span></div>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="hero-img-wrapper">
+                        <div class="floating-card card-1">
+                            <span class="fc-icon">🍕</span>
+                            <div class="fc-content"><strong>Pizza</strong><span>₹89</span></div>
+                        </div>
+                        <div class="floating-card card-2">
+                            <span class="fc-icon">🍔</span>
+                            <div class="fc-content"><strong>Burger</strong><span>₹59</span></div>
+                        </div>
+                        <div class="floating-card card-3">
+                            <span class="fc-icon">🥗</span>
+                            <div class="fc-content"><strong>Salad</strong><span>₹79</span></div>
+                        </div>
+                        <div class="hero-bowl">🥘</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Promo Banner -->
+        <section class="promo-banner">
+            <div class="container">
+                <div class="promo-slider" id="promoSlider">
+                    <div class="promo-slide active">
+                        <div class="promo-content">
+                            <span class="promo-tag">LIMITED TIME</span>
+                            <h3>Student Special: 40% OFF</h3>
+                            <p>Use code <strong>STUDENT40</strong></p>
+                        </div>
+                    </div>
+                    <div class="promo-slide">
+                        <div class="promo-content">
+                            <span class="promo-tag">DAILY DEAL</span>
+                            <h3>Free Delivery on Orders Above ₹199</h3>
+                            <p>No code needed</p>
+                        </div>
+                    </div>
+                    <div class="promo-slide">
+                        <div class="promo-content">
+                            <span class="promo-tag">NEW USER</span>
+                            <h3>Flat ₹100 OFF on First Order</h3>
+                            <p>Use code <strong>WELCOME100</strong></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="promo-dots" id="promoDots"></div>
+            </div>
+        </section>
+
+        <!-- Categories -->
+        <section class="categories" id="categories">
+            <div class="container">
+                <h2 class="section-title">What's on your mind?</h2>
+                <div class="categories-grid">
+                    <button class="category-card" data-category="all">
+                        <span class="category-icon">🍽️</span>
+                        <span class="category-name">All</span>
+                    </button>
+                    <button class="category-card" data-category="pizza">
+                        <span class="category-icon">🍕</span>
+                        <span class="category-name">Pizza</span>
+                    </button>
+                    <button class="category-card" data-category="burger">
+                        <span class="category-icon">🍔</span>
+                        <span class="category-name">Burgers</span>
+                    </button>
+                    <button class="category-card" data-category="biryani">
+                        <span class="category-icon">🍚</span>
+                        <span class="category-name">Biryani</span>
+                    </button>
+                    <button class="category-card" data-category="chinese">
+                        <span class="category-icon">🥡</span>
+                        <span class="category-name">Chinese</span>
+                    </button>
+                    <button class="category-card" data-category="south-indian">
+                        <span class="category-icon">🥘</span>
+                        <span class="category-name">South Indian</span>
+                    </button>
+                    <button class="category-card" data-category="desserts">
+                        <span class="category-icon">🍰</span>
+                        <span class="category-name">Desserts</span>
+                    </button>
+                    <button class="category-card" data-category="healthy">
+                        <span class="category-icon">🥗</span>
+                        <span class="category-name">Healthy</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Budget Meals -->
+        <section class="budget-meals" id="budget-meals">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">💰 Budget Friendly Picks</h2>
+                    <p class="section-subtitle">Quality meals that won't break the bank</p>
+                </div>
+                <div class="budget-tabs">
+                    <button class="budget-tab active" data-tab="under99">Meals Under ₹99</button>
+                    <button class="budget-tab" data-tab="combos">Student Combos</button>
+                    <button class="budget-tab" data-tab="free-delivery">Free Delivery</button>
+                </div>
+                <div class="budget-content" id="budgetContent">
+                    <!-- Dynamically populated -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Filters -->
+        <section class="filters-section" id="filters">
+            <div class="container">
+                <div class="filters-bar">
+                    <div class="filter-group">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="veg">
+                            <span class="veg-icon"></span> Veg
+                        </button>
+                        <button class="filter-btn" data-filter="non-veg">
+                            <span class="non-veg-icon"></span> Non-Veg
+                        </button>
+                    </div>
+                    <div class="filter-group">
+                        <select class="filter-select" id="sortFilter">
+                            <option value="relevance">Sort by: Relevance</option>
+                            <option value="rating">Rating: High to Low</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                            <option value="delivery">Delivery Time</option>
+                        </select>
+                        <select class="filter-select" id="priceFilter">
+                            <option value="all">Price Range</option>
+                            <option value="0-99">Under ₹99</option>
+                            <option value="100-199">₹100 - ₹199</option>
+                            <option value="200-299">₹200 - ₹299</option>
+                            <option value="300+">₹300+</option>
+                        </select>
+                        <button class="filter-btn offers-filter" data-filter="offers">
+                            <span>🏷️</span> Offers
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Restaurants -->
+        <section class="restaurants" id="restaurants">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">🍽️ Restaurants Near You</h2>
+                    <p class="section-subtitle">Discover amazing food from top local restaurants</p>
+                </div>
+                <div class="restaurants-grid" id="restaurantsGrid">
+                    <!-- Dynamically populated -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Menu Modal -->
+        <div class="modal" id="menuModal">
+            <div class="modal-overlay"></div>
+            <div class="modal-content menu-modal-content">
+                <button class="modal-close" id="menuModalClose">&times;</button>
+                <div class="menu-header" id="menuHeader">
+                    <!-- Restaurant info -->
+                </div>
+                <div class="menu-items" id="menuItems">
+                    <!-- Menu items -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Testimonials -->
+        <section class="testimonials" id="testimonials">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">💬 What Our Users Say</h2>
+                </div>
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+                        <p class="testimonial-text">"As a college student, BudgetBite is a lifesaver! Great food at prices I can actually afford."</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">👨‍🎓</div>
+                            <div class="author-info"><strong>Rahul K.</strong><span>Student, Delhi University</span></div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+                        <p class="testimonial-text">"The family combos are perfect for our Sunday dinners. Quality food, amazing prices!"</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">👩‍👧‍👦</div>
+                            <div class="author-info"><strong>Priya M.</strong><span>Homemaker, Mumbai</span></div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+                        <p class="testimonial-text">"Fast delivery, hot food, and the student discounts are incredible. Best app for budget eating!"</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">👨‍💻</div>
+                            <div class="author-info"><strong>Aditya S.</strong><span>Software Intern, Bangalore</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section class="faq" id="faq">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">❓ Frequently Asked Questions</h2>
+                </div>
+                <div class="faq-list">
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>How does BudgetBite keep prices low?</span>
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>We partner directly with local restaurants and optimize delivery routes to reduce costs. Our low commission model means restaurants can offer better prices to you!</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>Is there a minimum order value?</span>
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Our minimum order is just ₹49! We believe everyone deserves access to good food, even for small orders.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>How do student discounts work?</span>
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Verify your student status with a valid ID, and unlock exclusive discounts up to 40% off on all orders. Use code STUDENT40 at checkout!</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>What payment methods do you accept?</span>
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>We accept Cash on Delivery, UPI (GPay, PhonePe, Paytm), Credit/Debit Cards, and Net Banking. Choose what's convenient for you!</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>How long does delivery take?</span>
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Average delivery time is 25-35 minutes depending on your location and restaurant preparation time. You can track your order in real-time!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Cart Sidebar -->
+    <aside class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button class="cart-close" id="cartClose">&times;</button>
+        </div>
+        <div class="cart-content" id="cartContent">
+            <div class="cart-empty" id="cartEmpty">
+                <span class="cart-empty-icon">🛒</span>
+                <p>Your cart is empty</p>
+                <a href="#restaurants" class="btn btn-primary" id="cartBrowseBtn">Browse Restaurants</a>
+            </div>
+            <div class="cart-items" id="cartItems">
+                <!-- Cart items -->
+            </div>
+        </div>
+        <div class="cart-footer" id="cartFooter">
+            <div class="cart-promo">
+                <input type="text" id="promoInput" placeholder="Enter promo code">
+                <button class="btn btn-sm" id="applyPromo">Apply</button>
+            </div>
+            <div class="promo-message" id="promoMessage"></div>
+            <div class="cart-summary">
+                <div class="summary-row"><span>Subtotal</span><span id="cartSubtotal">₹0</span></div>
+                <div class="summary-row"><span>Delivery Fee</span><span id="cartDelivery">₹0</span></div>
+                <div class="summary-row discount-row" id="discountRow" style="display:none;"><span>Discount</span><span id="cartDiscount">-₹0</span></div>
+                <div class="summary-row total-row"><span>Total</span><span id="cartTotal">₹0</span></div>
+            </div>
+            <button class="btn btn-primary btn-block" id="checkoutBtn">Proceed to Checkout</button>
+        </div>
+    </aside>
+
+    <!-- Wishlist Sidebar -->
+    <aside class="wishlist-sidebar" id="wishlistSidebar">
+        <div class="wishlist-header">
+            <h3>Your Favorites</h3>
+            <button class="wishlist-close" id="wishlistClose">&times;</button>
+        </div>
+        <div class="wishlist-content" id="wishlistContent">
+            <div class="wishlist-empty" id="wishlistEmpty">
+                <span class="wishlist-empty-icon">❤️</span>
+                <p>No favorites yet</p>
+            </div>
+            <div class="wishlist-items" id="wishlistItems">
+                <!-- Wishlist items -->
+            </div>
+        </div>
+    </aside>
+
+    <!-- Checkout Modal -->
+    <div class="modal" id="checkoutModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content checkout-modal-content">
+            <button class="modal-close" id="checkoutModalClose">&times;</button>
+            <div class="checkout-container">
+                <div class="checkout-header">
+                    <h2>Checkout</h2>
+                    <div class="checkout-steps">
+                        <div class="step active" data-step="1"><span>1</span> Address</div>
+                        <div class="step" data-step="2"><span>2</span> Payment</div>
+                        <div class="step" data-step="3"><span>3</span> Confirm</div>
+                    </div>
+                </div>
+                <form class="checkout-form" id="checkoutForm">
+                    <!-- Step 1: Address -->
+                    <div class="checkout-step-content active" id="step1">
+                        <h3>Delivery Address</h3>
+                        <div class="form-group">
+                            <label for="fullName">Full Name *</label>
+                            <input type="text" id="fullName" name="fullName" required>
+                            <span class="error-message" id="fullNameError"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" name="phone" required pattern="[0-9]{10}">
+                            <span class="error-message" id="phoneError"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="address">Address *</label>
+                            <textarea id="address" name="address" rows="3" required></textarea>
+                            <span class="error-message" id="addressError"></span>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="city">City *</label>
+                                <input type="text" id="city" name="city" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="pincode">Pincode *</label>
+                                <input type="text" id="pincode" name="pincode" required pattern="[0-9]{6}">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="landmark">Landmark (Optional)</label>
+                            <input type="text" id="landmark" name="landmark">
+                        </div>
+                        <div class="form-group">
+                            <label>Address Type</label>
+                            <div class="address-type-btns">
+                                <button type="button" class="address-type-btn active" data-type="home">🏠 Home</button>
+                                <button type="button" class="address-type-btn" data-type="work">💼 Work</button>
+                                <button type="button" class="address-type-btn" data-type="other">📍 Other</button>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-primary" id="toStep2">Continue to Payment</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Payment -->
+                    <div class="checkout-step-content" id="step2">
+                        <h3>Payment Method</h3>
+                        <div class="payment-options">
+                            <label class="payment-option">
+                                <input type="radio" name="payment" value="cod" checked>
+                                <div class="payment-card">
+                                    <span class="payment-icon">💵</span>
+                                    <div class="payment-info">
+                                        <strong>Cash on Delivery</strong>
+                                        <span>Pay when your order arrives</span>
+                                    </div>
+                                </div>
+                            </label>
+                            <label class="payment-option">
+                                <input type="radio" name="payment" value="upi">
+                                <div class="payment-card">
+                                    <span class="payment-icon">📱</span>
+                                    <div class="payment-info">
+                                        <strong>UPI</strong>
+                                        <span>GPay, PhonePe, Paytm</span>
+                                    </div>
+                                </div>
+                            </label>
+                            <label class="payment-option">
+                                <input type="radio" name="payment" value="card">
+                                <div class="payment-card">
+                                    <span class="payment-icon">💳</span>
+                                    <div class="payment-info">
+                                        <strong>Credit / Debit Card</strong>
+                                        <span>All major cards accepted</span>
+                                    </div>
+                                </div>
+                            </label>
+                        </div>
+                        
+                        <!-- UPI Input -->
+                        <div class="payment-details" id="upiDetails" style="display:none;">
+                            <div class="form-group">
+                                <label for="upiId">UPI ID</label>
+                                <input type="text" id="upiId" placeholder="yourname@upi">
+                            </div>
+                        </div>
+                        
+                        <!-- Card Input -->
+                        <div class="payment-details" id="cardDetails" style="display:none;">
+                            <div class="form-group">
+                                <label for="cardNumber">Card Number</label>
+                                <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19">
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="cardExpiry">Expiry</label>
+                                    <input type="text" id="cardExpiry" placeholder="MM/YY" maxlength="5">
+                                </div>
+                                <div class="form-group">
+                                    <label for="cardCvv">CVV</label>
+                                    <input type="password" id="cardCvv" placeholder="•••" maxlength="3">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="cardName">Name on Card</label>
+                                <input type="text" id="cardName" placeholder="John Doe">
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-outline" id="backToStep1">Back</button>
+                            <button type="button" class="btn btn-primary" id="toStep3">Review Order</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Confirm -->
+                    <div class="checkout-step-content" id="step3">
+                        <h3>Order Summary</h3>
+                        <div class="order-summary-details" id="orderSummaryDetails">
+                            <!-- Order details -->
+                        </div>
+                        <div class="delivery-estimate">
+                            <span class="delivery-icon">🚴</span>
+                            <div class="delivery-info">
+                                <strong>Estimated Delivery</strong>
+                                <span id="estimatedTime">25-35 minutes</span>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-outline" id="backToStep2">Back</button>
+                            <button type="submit" class="btn btn-primary btn-lg">Place Order</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Confirmation Modal -->
+    <div class="modal" id="confirmationModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content confirmation-modal-content">
+            <div class="confirmation-container">
+                <div class="confirmation-icon">✅</div>
+                <h2>Order Placed Successfully!</h2>
+                <p class="order-id">Order ID: <strong id="orderId">#BB12345</strong></p>
+                
+                <div class="order-tracking">
+                    <h4>Track Your Order</h4>
+                    <div class="tracking-steps">
+                        <div class="tracking-step completed">
+                            <div class="tracking-dot"></div>
+                            <div class="tracking-info">
+                                <strong>Order Confirmed</strong>
+                                <span>Your order has been received</span>
+                            </div>
+                        </div>
+                        <div class="tracking-step active">
+                            <div class="tracking-dot"></div>
+                            <div class="tracking-info">
+                                <strong>Preparing</strong>
+                                <span>Restaurant is preparing your food</span>
+                            </div>
+                        </div>
+                        <div class="tracking-step">
+                            <div class="tracking-dot"></div>
+                            <div class="tracking-info">
+                                <strong>Out for Delivery</strong>
+                                <span>Your order is on the way</span>
+                            </div>
+                        </div>
+                        <div class="tracking-step">
+                            <div class="tracking-dot"></div>
+                            <div class="tracking-info">
+                                <strong>Delivered</strong>
+                                <span>Enjoy your meal!</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="confirmation-delivery">
+                    <p>🚴 Estimated delivery: <strong id="confirmDeliveryTime">25-35 minutes</strong></p>
+                </div>
+                
+                <button class="btn btn-primary" id="confirmationClose">Continue Ordering</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content login-modal-content">
+            <button class="modal-close" id="loginModalClose">&times;</button>
+            <div class="login-container">
+                <div class="login-header">
+                    <h2 id="authTitle">Welcome Back!</h2>
+                    <p id="authSubtitle">Login to access your account</p>
+                </div>
+                <div class="auth-tabs">
+                    <button class="auth-tab active" data-tab="login">Login</button>
+                    <button class="auth-tab" data-tab="signup">Sign Up</button>
+                </div>
+                
+                <!-- Login Form -->
+                <form class="auth-form" id="loginForm">
+                    <div class="form-group">
+                        <label for="loginEmail">Email</label>
+                        <input type="email" id="loginEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" required>
+                    </div>
+                    <div class="form-row space-between">
+                        <label class="checkbox-label">
+                            <input type="checkbox"> Remember me
+                        </label>
+                        <a href="#" class="forgot-link">Forgot Password?</a>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Login</button>
+                </form>
+                
+                <!-- Signup Form -->
+                <form class="auth-form" id="signupForm" style="display:none;">
+                    <div class="form-group">
+                        <label for="signupName">Full Name</label>
+                        <input type="text" id="signupName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signupEmail">Email</label>
+                        <input type="email" id="signupEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signupPhone">Phone</label>
+                        <input type="tel" id="signupPhone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signupPassword">Password</label>
+                        <input type="password" id="signupPassword" required>
+                    </div>
+                    <label class="checkbox-label">
+                        <input type="checkbox" required> I agree to Terms & Conditions
+                    </label>
+                    <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+                </form>
+                
+                <div class="social-login">
+                    <p>Or continue with</p>
+                    <div class="social-btns">
+                        <button class="social-btn google">
+                            <svg width="20" height="20" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+                            Google
+                        </button>
+                        <button class="social-btn facebook">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="#1877F2"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                            Facebook
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overlay -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="logo">
+                        <span class="logo-icon">🍔</span>
+                        <span class="logo-text">Budget<span class="logo-accent">Bite</span></span>
+                    </a>
+                    <p>Affordable food delivery for students, families, and everyone who loves great food at great prices.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook">📘</a>
+                        <a href="#" aria-label="Instagram">📸</a>
+                        <a href="#" aria-label="Twitter">🐦</a>
+                        <a href="#" aria-label="YouTube">▶️</a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Press</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Safety</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#faq">FAQs</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                        <li><a href="#">Refund Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-app">
+                    <h4>Get the App</h4>
+                    <div class="app-buttons">
+                        <a href="#" class="app-btn">
+                            <span>📱</span>
+                            <div><small>Download on</small><strong>App Store</strong></div>
+                        </a>
+                        <a href="#" class="app-btn">
+                            <span>🤖</span>
+                            <div><small>Get it on</small><strong>Google Play</strong></div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 BudgetBite. All rights reserved.</p>
+                <p>Made with ❤️ for budget-conscious foodies</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
